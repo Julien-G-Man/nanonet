@@ -1,6 +1,10 @@
 # NanoNet
 
+![NanoNet's network training on handwritten digits: signal flows from pixel blocks through 16 hidden neurons to the 10 digit outputs as test accuracy rises from 10% to 90%](img/training.gif)
+
 **A neural network framework built from scratch using NumPy.**
+
+**[Try it in your browser →](https://juliengmanana.netlify.app/playground/nanonet)** Train NanoNet live in the playground, with nothing to install: watch a decision boundary form on 2D patterns, or the network above learn handwritten digits.
 
 NanoNet is an educational project exploring the mathematics and mechanics behind neural networks. Rather than relying on PyTorch or TensorFlow for its core implementation, NanoNet builds essential components from the ground up, including automatic differentiation, backpropagation, multilayer perceptrons, and the Adam optimizer.
 
