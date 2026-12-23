@@ -24,7 +24,7 @@ class MLP:
         return probs
     
         
-    def train(self, X, y, epochs: int=5, batch=128, lr=1e-3, verbose=True):
+    def train(self, X, y, epochs: int=5, batch=128, lr=1e-3, verbose=True, on_step=None):
         if len(X) != len(y):
             raise ValueError("X and y must contain the same number of samples.")
         if len(X) == 0:
@@ -35,6 +35,8 @@ class MLP:
             raise ValueError("epochs must be at least 1.")
         
         opt = Adam(self.params, lr=lr)
+        step = 0
+        
         for epoch in range(epochs):
             idx = self.rng.permutation(len(X))
             X_shuf, y_shuf = X[idx], y[idx]
@@ -50,12 +52,18 @@ class MLP:
                 opt.step()
                 ep_loss += loss.data
                 nb += 1
-            avg = ep_loss / nb
-            self.loss_history.append(avg)
+                step += 1
+                if on_step is not None:
+                    if on_step(epoch=epoch, step=step, loss=float(loss.data)) is False:
+                        self.loss_history.append(ep_loss / nb )
+                        return self.loss_history
+                    
+            avg = ep_loss / nb 
+            self.loss_history.append(avg)           
                 
             if verbose:
                 interval = max(1, epochs // 5)
-                if epoch % interval == 0 or epochs ==  epochs - 1:
+                if epoch % interval == 0 or epoch ==  epochs - 1:
                     print(f"epoch {epoch + 1}/{epochs}, loss: {avg:.3f}")
                     
         return self.loss_history

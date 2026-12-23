@@ -1,11 +1,12 @@
 import sys
-from nanonet import MLP
 from pathlib import Path
 import matplotlib.pyplot as plt
 from sklearn.datasets import fetch_openml
 from sklearn.model_selection import train_test_split
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from nanonet import MLP
 
 def main():
     X, y = fetch_openml(
@@ -20,7 +21,7 @@ def main():
     )
 
     model = MLP(n_in=784, n_hidden=128, n_out=10)
-    model.train(X_train, y_train, epochs=5)
+    model.train(X_train, y_train, epochs=5, on_step=show)
     
     predictions = model.predict(X_test[:10])
     
@@ -44,6 +45,8 @@ def plot_loss_curve(loss_history):
     plt.grid(True)
     plt.show()
 
+def show(epoch, step, loss):
+    print(f"epoch {epoch} step {step} loss {loss:.3f}")
 
 
 if __name__ == "__main__":
