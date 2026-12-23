@@ -117,6 +117,25 @@ The script normalizes the pixel values, trains the model, evaluates predictions,
 
 This is the result from the latest full evaluation run. Accuracy can vary with training configuration and evaluation conditions.
 
+The [playground](https://juliengmanana.netlify.app/playground/nanonet) trains a smaller version in the browser, on a 6,000-image subset with 16–64 hidden units for a few epochs, and reaches about 90%.
+
+### Watch Training Step by Step
+
+`MLP.train` accepts an optional `on_step` function, called after every batch with the epoch (counting from 0), the step (counting from 1) and that batch's loss. Return `False` from it to stop training early; any other return value continues. The playground uses it to animate training and to pause or stop it.
+
+```python
+from nanonet import MLP
+
+model = MLP(n_in=784, n_hidden=32, n_out=10)
+
+def on_step(epoch, step, loss):
+    if step % 50 == 0:
+        print(f"epoch {epoch + 1}, step {step}, loss {loss:.3f}")
+    return loss > 0.05  # returning False stops training
+
+model.train(X_train, y_train, epochs=3, batch=64, lr=3e-3, on_step=on_step)
+```
+
 ### Run the Bag-of-Words Example
 
 ```bash
