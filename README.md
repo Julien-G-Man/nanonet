@@ -23,30 +23,7 @@ The goal is to understand how neural networks work internally, from tensor opera
 
 ## Architecture
 
-```text
-Input Data
-    |
-    v
-Tensor Operations
-    |
-    v
-Forward Pass
-    |
-    v
-Loss Calculation
-    |
-    v
-Automatic Differentiation
-    |
-    v
-Gradient Computation
-    |
-    v
-Adam Optimizer
-    |
-    v
-Parameter Updates
-```
+![NanoNet architecture: mini-batches of MNIST digits flow forward through the MLP (linear, sigmoid, linear, softmax, cross-entropy loss). The autograd engine records every operation in a computation graph and runs the backward pass to get gradients, and Adam turns them into weight updates for the next batch. Outputs: trained model, loss history, predictions and 95.2% test accuracy. An optional on_step callback runs after every batch.](img/architecture.png)
 
 ## Project Structure
 
