@@ -1,6 +1,6 @@
 import numpy as np
 from nanonet.autograd import Tensor
-from nanonet.optim import Adam
+from nanonet.optim import Adam, SGD
 
 
 class MLP:

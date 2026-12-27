@@ -21,7 +21,7 @@ def main():
     )
 
     model = MLP(n_in=784, n_hidden=128, n_out=10)
-    model.train(X_train, y_train, epochs=5, on_step=show)
+    model.train(X_train, y_train, epochs=4, lr=0.05, on_step=show)
     
     predictions = model.predict(X_test[:10])
     
@@ -36,12 +36,14 @@ def main():
 
 
 def plot_loss_curve(loss_history):
+    img_dir = Path(__file__).resolve().parents[1] / "img"
+    img_dir.mkdir(parents=True, exist_ok=True)
     plt.figure(figsize=(8, 5))
     plt.plot(loss_history)
     plt.xlabel("step")
     plt.ylabel("loss - cross entropy")
     plt.title("nanonet training curve (MNIST)")
-    plt.savefig("img/mnist_loss.png")
+    plt.savefig(img_dir / "mnist_loss.png")
     plt.grid(True)
     plt.show()
 
