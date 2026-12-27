@@ -84,7 +84,7 @@ class MLP:
                 self.loss_history.append(loss)
             if verbose:
                 interval = max(1, epochs // 5)
-                if epoch % interval == 0 or epochs ==  epochs - 1:
+                if epoch % interval == 0 or epoch ==  epochs - 1:
                     print(f"epoch {epoch + 1}/{epochs}, loss: {loss:.3f}")
                 
         

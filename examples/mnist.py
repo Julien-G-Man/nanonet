@@ -21,7 +21,7 @@ def main():
     )
 
     model = MLP(n_in=784, n_hidden=128, n_out=10)
-    model.train(X_train, y_train, epochs=4, lr=0.05, on_step=show)
+    model.train(X_train, y_train, epochs=5, lr=0.01, on_step=show)
     
     predictions = model.predict(X_test[:10])
     
@@ -48,7 +48,8 @@ def plot_loss_curve(loss_history):
     plt.show()
 
 def show(epoch, step, loss):
-    print(f"epoch {epoch} step {step} loss {loss:.3f}")
+    if step % 50 == 0:
+        print(f"epoch {epoch} step {step} loss {loss:.3f}")
 
 
 if __name__ == "__main__":
